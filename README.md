@@ -1,264 +1,71 @@
-# 📦 Project Setup
+# Module 9: FastAPI, Docker, and PostgreSQL Project
+
+This project is a multi-container web application environment built for a school assignment. It uses Docker Compose to orchestrate a FastAPI application, a PostgreSQL database, and a pgAdmin management interface.
+
+## Description
+
+The primary goal of this project is to demonstrate a containerized development workflow. The services are defined in `docker-compose.yml` to create an isolated network where:
+* **FastAPI (`web`)**: A minimal Python backend service.
+* **PostgreSQL (`db`)**: The relational database for persistent data storage.
+* **pgAdmin (`pgadmin`)**: A web-based GUI for managing the PostgreSQL database.
+
+This setup allows for practicing SQL operations (CRUD) in a persistent, containerized database.
 
 ---
 
-# 🧩 1. Install Homebrew (Mac Only)
+## 🚀 Setup and Installation
 
-> Skip this step if you're on Windows.
+### Prerequisites
 
-Homebrew is a package manager for macOS.  
-You’ll use it to easily install Git, Python, Docker, etc.
+* [Docker](https://www.docker.com/get-started)
+* [Docker Compose](https://docs.docker.com/compose/install/) (comes with Docker Desktop)
 
-**Install Homebrew:**
+### 1. Clone the Repository
 
+Clone this repository to your local machine:
 ```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
+git clone [https://github.com/lazywizard15/assignment9.git](https://github.com/lazywizard15/assignment9.git)
+cd assignment9
 
-**Verify Homebrew:**
+2. Run with Docker Compose
+From the root directory of the project (where your docker-compose.yml file is), run the following command:
+docker-compose up --build
 
-```bash
-brew --version
-```
+3. Stop the Application
+To stop all running services, press Ctrl + C in the terminal.
 
-If you see a version number, you're good to go.
+To stop and remove the containers, networks, and volumes, run:
+docker-compose down -v
 
----
+FastAPI Application
+URL: http://localhost:8000/
 
-# 🧩 2. Install and Configure Git
+Description: You should see a JSON response like {"message": "FastAPI is running!"}.
 
-## Install Git
+pgAdmin (Database Management)
+URL: http://localhost:5050
 
-- **MacOS (using Homebrew)**
+Login:
 
-```bash
-brew install git
-```
+Username: admin@example.com
 
-- **Windows**
+Password: admin (These are set in your docker-compose.yml file)
 
-Download and install [Git for Windows](https://git-scm.com/download/win).  
-Accept the default options during installation.
+Connecting pgAdmin to the PostgreSQL Database
+After logging into pgAdmin, right-click Servers > Create > Server....
 
-**Verify Git:**
+General Tab: Give your server a name (e.g., fastapi-db-local).
 
-```bash
-git --version
-```
+Connection Tab: Fill in the following details (these come from your docker-compose.yml):
 
----
+Host name/address: db
 
-## Configure Git Globals
+Port: 5432
 
-Set your name and email so Git tracks your commits properly:
+Maintenance database: fastapi_db
 
-```bash
-git config --global user.name "Your Name"
-git config --global user.email "your_email@example.com"
-```
+Username: postgres
 
-Confirm the settings:
+Password: postgres
 
-```bash
-git config --list
-```
-
----
-
-## Generate SSH Keys and Connect to GitHub
-
-> Only do this once per machine.
-
-1. Generate a new SSH key:
-
-```bash
-ssh-keygen -t ed25519 -C "your_email@example.com"
-```
-
-(Press Enter at all prompts.)
-
-2. Start the SSH agent:
-
-```bash
-eval "$(ssh-agent -s)"
-```
-
-3. Add the SSH private key to the agent:
-
-```bash
-ssh-add ~/.ssh/id_ed25519
-```
-
-4. Copy your SSH public key:
-
-- **Mac/Linux:**
-
-```bash
-cat ~/.ssh/id_ed25519.pub | pbcopy
-```
-
-- **Windows (Git Bash):**
-
-```bash
-cat ~/.ssh/id_ed25519.pub | clip
-```
-
-5. Add the key to your GitHub account:
-   - Go to [GitHub SSH Settings](https://github.com/settings/keys)
-   - Click **New SSH Key**, paste the key, save.
-
-6. Test the connection:
-
-```bash
-ssh -T git@github.com
-```
-
-You should see a success message.
-
----
-
-# 🧩 3. Clone the Repository
-
-Now you can safely clone the course project:
-
-```bash
-git clone <repository-url>
-cd <repository-directory>
-```
-
----
-
-# 🛠️ 4. Install Python 3.10+
-
-## Install Python
-
-- **MacOS (Homebrew)**
-
-```bash
-brew install python
-```
-
-- **Windows**
-
-Download and install [Python for Windows](https://www.python.org/downloads/).  
-✅ Make sure you **check the box** `Add Python to PATH` during setup.
-
-**Verify Python:**
-
-```bash
-python3 --version
-```
-or
-```bash
-python --version
-```
-
----
-
-## Create and Activate a Virtual Environment
-
-(Optional but recommended)
-
-```bash
-python3 -m venv venv
-source venv/bin/activate   # Mac/Linux
-venv\Scripts\activate.bat  # Windows
-```
-
-### Install Required Packages
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-# 🐳 5. (Optional) Docker Setup
-
-> Skip if Docker isn't used in this module.
-
-## Install Docker
-
-- [Install Docker Desktop for Mac](https://www.docker.com/products/docker-desktop/)
-- [Install Docker Desktop for Windows](https://www.docker.com/products/docker-desktop/)
-
-## Build Docker Image
-
-```bash
-docker build -t <image-name> .
-```
-
-## Run Docker Container
-
-```bash
-docker run -it --rm <image-name>
-```
-
----
-
-# 🚀 6. Running the Project
-
-- **Without Docker**:
-
-```bash
-python main.py
-```
-
-(or update this if the main script is different.)
-
-- **With Docker**:
-
-```bash
-docker run -it --rm <image-name>
-```
-
----
-
-# 📝 7. Submission Instructions
-
-After finishing your work:
-
-```bash
-git add .
-git commit -m "Complete Module X"
-git push origin main
-```
-
-Then submit the GitHub repository link as instructed.
-
----
-
-# 🔥 Useful Commands Cheat Sheet
-
-| Action                         | Command                                          |
-| ------------------------------- | ------------------------------------------------ |
-| Install Homebrew (Mac)          | `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"` |
-| Install Git                     | `brew install git` or Git for Windows installer |
-| Configure Git Global Username  | `git config --global user.name "Your Name"`      |
-| Configure Git Global Email     | `git config --global user.email "you@example.com"` |
-| Clone Repository                | `git clone <repo-url>`                          |
-| Create Virtual Environment     | `python3 -m venv venv`                           |
-| Activate Virtual Environment   | `source venv/bin/activate` / `venv\Scripts\activate.bat` |
-| Install Python Packages        | `pip install -r requirements.txt`               |
-| Build Docker Image              | `docker build -t <image-name> .`                |
-| Run Docker Container            | `docker run -it --rm <image-name>`               |
-| Push Code to GitHub             | `git add . && git commit -m "message" && git push` |
-
----
-
-# 📋 Notes
-
-- Install **Homebrew** first on Mac.
-- Install and configure **Git** and **SSH** before cloning.
-- Use **Python 3.10+** and **virtual environments** for Python projects.
-- **Docker** is optional depending on the project.
-
----
-
-# 📎 Quick Links
-
-- [Homebrew](https://brew.sh/)
-- [Git Downloads](https://git-scm.com/downloads)
-- [Python Downloads](https://www.python.org/downloads/)
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-- [GitHub SSH Setup Guide](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)
+Click Save.
